@@ -1,0 +1,17 @@
+pipeline { 
+  agent { label 'linux-terraform' } 
+  parameters { 
+    choice(name: 'ACTION', choices: ['apply', 'destroy'], description: 'apply = สร้าง/อัปเดต, destroy = ลบ') 
+  } 
+  environment { 
+    ARM_USE_MSI         = '____' 
+    ARM_SUBSCRIPTION_ID = '<subscription-id ของคอร์ส>' 
+  } 
+  stages { 
+    stage('Init')     { steps { dir('lab4-iac') { sh 'terraform init -input=false' } } } 
+    stage('IaC Scan') { steps { sh 'checkov -d lab4-iac --framework terraform --compact --check CKV_AZURE_190,CKV_AZURE_59' } } 
+    stage('Plan')     { /* plan -out tf.plan (ถ้า ACTION = destroy ให้เพิ่ม -destroy) */ } 
+    stage('Approve')  { steps { input message: "Apply this plan (${params.ACTION}) to Azure?" } } 
+    stage('Apply')    { /* apply จาก tf.plan เท่านั้น */ } 
+  } 
+} 
