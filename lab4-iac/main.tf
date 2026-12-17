@@ -8,8 +8,8 @@ resource "azurerm_network_security_group" "lab" {
   resource_group_name = data.azurerm_resource_group.lab.name 
 } 
 
-resource "azurerm_network_security_rule" "insecure_ssh" { 
-  name                        = "Allow-SSH-Public" 
+resource "azurerm_network_security_rule" "ssh_admin" { 
+  name                        = "Allow-SSH-Admin" 
   priority                    = 100 
   direction                   = "Inbound" 
   access                      = "Allow" 
