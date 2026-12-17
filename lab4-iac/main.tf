@@ -29,6 +29,6 @@ resource "azurerm_storage_account" "lab" {
   account_tier                    = "Standard" 
   account_replication_type        = "LRS" 
   allow_nested_items_to_be_public = false
-  public_public_network_access_enabled = false
+  public_network_access_enabled = false
   min_tls_version = "TLS_2"
 } 
