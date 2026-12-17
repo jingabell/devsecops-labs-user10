@@ -8,18 +8,18 @@ resource "azurerm_network_security_group" "lab" {
   resource_group_name = data.azurerm_resource_group.lab.name 
 } 
 
-resource "azurerm_network_security_rule" "ssh_admin" { 
-  name                        = "Allow-SSH-Admin" 
-  priority                    = 100 
-  direction                   = "Inbound" 
-  access                      = "Allow" 
-  protocol                    = "Tcp" 
-  source_port_range           = "*" 
-  destination_port_range      = "22" 
-  source_address_prefix       = "203.0.113.10/32*" 
-  destination_address_prefix  = "*" 
-  network_security_group_name = azurerm_network_security_group.lab.name 
-  resource_group_name         = data.azurerm_resource_group.lab.name 
+resource "azurerm_network_security_rule" "ssh_admin" {
+  name                        = "Allow-SSH-Admin"
+  priority                    = 100
+  direction                   = "Inbound"
+  access                      = "Allow"
+  protocol                    = "Tcp"
+  source_port_range           = "*"
+  destination_port_range      = "22"
+  source_address_prefix       = "203.0.113.10/32"
+  destination_address_prefix  = "*"
+  network_security_group_name = azurerm_network_security_group.lab.name
+  resource_group_name         = data.azurerm_resource_group.lab.name
 } 
 
 resource "azurerm_storage_account" "lab" { 
