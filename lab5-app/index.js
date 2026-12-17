@@ -6,10 +6,9 @@ const port = 3000;
 var secretKey = 'my-insecure-key'; 
 
 // [ช่องโหว่ Security (Insecure Function)]
-app.get('/unsafe-api', (req, res) => {
-  const user_input = req.query.data;
-  eval(user_input); // <-- SonarQube จะตรวจจับ
-  res.send(`Data received: ${user_input}`);
+app.get('/safe-api', (req, res) => {
+  const user_input = escapeHtml(req.query.data);
+  res.send(`Data received safely: ${user_input}`);
 });
 
 app.get('/', (req, res) => {
