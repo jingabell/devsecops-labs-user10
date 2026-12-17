@@ -9,13 +9,13 @@ pipeline {
     TF_IN_AUTOMATION = 'true'
   }
   option{
-    timeout(time:30,unit:'')
+    timeout(time:30,unit:'MINUTE')
     disableConcurrentBuilds()
   }
   stages { 
     stage('Init')     { steps { dir('lab4-iac') { sh 'terraform init -input=false' } } } 
     stage('IaC Scan') { steps { sh 'checkov -d lab4-iac --framework terraform --compact --check CKV_AZURE_190,CKV_AZURE_59' } } 
-    stage('Plan')     { steps { dir('lab4-iac') script { def destroyFlag = params.ACTION == 'destroy' ? '-destroy' : '' sh "terraform plan -input=false ${destroyFlag} -out tf.plan"} } } 
+    stage('Plan')     { steps { dir('lab4-iac') script { def destroyFlag = params.ACTION == 'destroy' ? '-destroy' : '' sh "terraform plan -input=false ${destroyFlag} -out tf.plan"} } } } 
     stage('Approve')  { steps { input message: "Apply this plan (${params.ACTION}) to Azure?" } } 
     stage('Apply')    { steps { dir('lab4-iac') script { sh 'terraform apply -input=false tf.plan'} }  } 
   } 
